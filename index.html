@@ -151,6 +151,35 @@
                 </div>
             </div>
         </section>
+
+        <!-- Search -->
+        <section class="search content-grid" aria-labelledby="search-title">
+            <div class="search__inner">
+                <h2 id="search-title" class="section-title section-title--sm">Hitta rätt evenemang</h2>
+                <form class="search__form" action="#" method="get">
+                    <div class="field">
+                        <label for="q">Sökord</label>
+                        <input id="q" name="q" type="search" placeholder="Sök på t.ex. konsert, yoga...">
+                    </div>
+                    <div class="field">
+                        <label for="category">Kategori</label>
+                        <select id="category" name="category">
+                            <option value="">Alla kategorier</option>
+                            <option value="konsert">Konsert</option>
+                            <option value="marknad">Marknad</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="familj">Familj</option>
+                            <option value="sport">Sport / Hälsa</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="date">Datum</label>
+                        <input id="date" name="date" type="date">
+                    </div>
+                    <button class="btn btn--primary search__submit" type="submit">Sök evenemang</button>
+                </form>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
