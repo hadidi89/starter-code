@@ -163,3 +163,192 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     white-space: nowrap;
     border: 0;
 }
+
+/* Visible keyboard focus everywhere */
+:where(a, button, input, select):focus-visible {
+    outline: 3px solid var(--purple-400);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: calc(var(--spacing) * 4);
+    top: -4rem;
+    z-index: 10;
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    background: var(--purple-800);
+    color: var(--white);
+    border-radius: 0.25rem;
+}
+
+.skip-link:focus {
+    top: calc(var(--spacing) * 2);
+}   
+
+/* Icons (from the SVG sprite) */
+.icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon--lg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.icon--fill {
+    fill: currentColor;
+    stroke: none;
+}
+
+.icon--logo {
+    width: 2rem;
+    height: 2rem;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+}
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+    border: 1px solid var(--purple-600);
+    border-radius: 0.25rem;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn--primary {
+    background: var(--purple-600);
+    color: var(--white);
+}
+
+.btn--primary:hover {
+    background: var(--purple-800);
+    border-color: var(--purple-800);
+}
+
+.btn--outline {
+    background: transparent;
+    color: var(--purple-600);
+}
+
+.btn--outline:hover {
+    background: var(--purple-100);
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    padding: calc(var(--spacing) * 2);
+    border: 0;
+    border-radius: 0.25rem;
+    background: none;
+    color: var(--purple-600);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.icon-btn:hover {
+    background: var(--purple-100);
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2rem);
+    font-weight: 700;
+}
+
+.section-title--sm {
+    font-size: 1.5rem;
+}
+
+.text-link {
+    color: var(--purple-600);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+    Header (mobile first)
+   ========================================== */
+
+.site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 4);
+}
+
+.site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+}
+
+/* Full navigation and the sign-up button only appear on desktop */
+.main-nav,
+.btn--header {
+    display: none;
+}
+
+.main-nav__list {
+    display: flex;
+    gap: calc(var(--spacing) * 8);
+    font-weight: 500;
+}
+
+.main-nav__list a {
+    color: var(--gray-900);
+    transition: color 0.2s;
+}
+
+.main-nav__list a:hover,
+.main-nav__list a[aria-current="page"] {
+    color: var(--purple-600);
+}
+
+/* ==========================================
+    Desktop: 1024px and up
+   ========================================== */
+
+@media (min-width: 64rem) {
+    .main-nav,
+    .btn--header {
+        display: block;
+    }
+
+    .icon-btn--menu {
+        display: none;
+    }
+
+    .btn--header {
+        padding-block: calc(var(--spacing) * 2.5);
+    }
+
+   
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
