@@ -546,6 +546,49 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     font-size: 0.875rem;
 }
 
+/* ==========================================
+    Features
+   ========================================== */
+
+.features {
+    background: var(--mint-50);
+}
+
+.features__list {
+    display: grid;
+    gap: calc(var(--spacing) * 10);
+    padding-block: calc(var(--spacing) * 12);
+}
+
+.feature {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--spacing) * 4);
+    text-align: center;
+}
+
+.feature__icon {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--mint-200);
+    color: var(--gray-900);
+}
+
+.feature__title {
+    margin-bottom: calc(var(--spacing) * 2);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.feature__text p {
+    max-width: 22rem;
+    color: var(--gray-600);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
 
 
 /* ==========================================
@@ -565,6 +608,12 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     /* search */
     .search__form {
         grid-template-columns: 1fr 1fr;
+    }
+
+    /* feature */
+    .features__list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: calc(var(--spacing) * 6);
     }
 
 }
@@ -621,6 +670,14 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 
     .events__list {
         grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* feature */
+    .feature {
+        grid-template-columns: auto 1fr;
+        justify-items: start;
+        align-items: center;
+        text-align: left;
     }
    
 }
