@@ -174,7 +174,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     position: absolute;
     left: calc(var(--spacing) * 4);
     top: -4rem;
-    z-index: 10;
+    z-index: 10; 
     padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
     background: var(--purple-800);
     color: var(--white);
@@ -683,7 +683,25 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     }
     /* search */
     .search__form {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1fr 1fr auto;
+    }
+
+    .search__form .field:nth-child(1),
+    .search__form .field:nth-child(2) {
+        grid-column: span 2;
+    }
+
+    .search__form .field:nth-child(3) {
+        grid-column: span 3;
+    }
+    .search__submit {
+        width: auto;
+        
+    }
+
+    /* events */
+    .events__list {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     /* feature */
@@ -747,9 +765,15 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 
     /* search */
     .search__form {
-    grid-template-columns: 1fr 1fr 1fr auto;
+        grid-template-columns: 1fr 1fr 1fr auto;
+
     }
 
+    .search__form .field:nth-child(1),
+    .search__form .field:nth-child(2),
+    .search__form .field:nth-child(3) {
+        grid-column: auto;   
+    }
     .search__submit {
         width: auto;
     }
